@@ -1,0 +1,6 @@
+{
+  "name": "İSU - APP TO APK",
+  "description": "Plataforma profissional de conversão de Web Apps em APKs Android com suporte a notificações push e configurações customizadas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
