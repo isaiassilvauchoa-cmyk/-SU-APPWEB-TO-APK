@@ -9,6 +9,8 @@ export interface APKConfig {
   splashColor: string;
   pushProvider: "onesignal" | "firebase" | "none";
   oneSignalAppId?: string;
+  firebaseProjectId?: string;
+  appIcon?: string;
 }
 
 export function getProjectFiles(config: APKConfig) {
@@ -185,9 +187,8 @@ dependencies {
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_launcher_custom"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ISUWebToAPK"
         android:usesCleartextTraffic="true"
@@ -606,7 +607,36 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         notificationManager.notify(0, notificationBuilder.build())
     }
 }
-`
+`,
+      "app/google-services.json": `{
+  "project_info": {
+    "project_number": "123456789012",
+    "project_id": "${config.firebaseProjectId || "meu-projeto-firebase"}",
+    "storage_bucket": "${config.firebaseProjectId || "meu-projeto-firebase"}.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:123456789012:android:${typeof btoa !== "undefined" ? btoa(cleanPackage).replace(/[^a-zA-Z5-9]/g, "").substring(0, 16) : "a1b2c3d4e5f6g7h8"}",
+        "android_client_info": {
+          "package_name": "${cleanPackage}"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyFakeKeyPlaceholderHereValueLine"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}`
     } : {}),
 
     // Fast compile instruction and readme
